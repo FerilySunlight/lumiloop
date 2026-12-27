@@ -17,12 +17,22 @@ if [[ ! -f .build/AppIcon.icns || Tools/make_icon.swift -nt .build/AppIcon.icns 
     iconutil -c icns "$ICONS" -o .build/AppIcon.icns
 fi
 
-swift build -c release --product Lumiloop
+# UNIVERSAL=1 — одна программа для Apple Silicon и Intel, нужна для релизов.
+if [[ "${UNIVERSAL:-0}" == 1 ]]; then
+    for arch in arm64 x86_64; do
+        swift build -c release --product Lumiloop --triple "$arch-apple-macosx14.0" --scratch-path ".build/$arch"
+    done
+    BINARY=.build/Lumiloop-universal
+    lipo -create .build/{arm64,x86_64}/release/Lumiloop -output "$BINARY"
+else
+    swift build -c release --product Lumiloop
+    BINARY=.build/release/Lumiloop
+fi
 
 APP=Lumiloop.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/release/Lumiloop "$APP/Contents/MacOS/"
+cp "$BINARY" "$APP/Contents/MacOS/Lumiloop"
 
 cp .build/AppIcon.icns "$APP/Contents/Resources/"
 

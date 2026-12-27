@@ -15,6 +15,14 @@ Live video wallpapers for macOS 14 and later. Lumiloop lives in the menu bar and
 - **Download by link** with [yt-dlp](https://github.com/yt-dlp/yt-dlp). Formats macOS cannot play are converted with ffmpeg.
 - **Your own server.** Host the folder on any static file hosting and download wallpapers from it one at a time.
 
+## Install
+
+1. Download `Lumiloop.zip` from the [latest release](https://github.com/GrazySmash/lumiloop/releases/latest) and unzip it.
+2. Move `Lumiloop.app` to Applications and open it.
+3. The app is not notarized by Apple, so macOS blocks the first launch. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+Link downloads also need `brew install yt-dlp ffmpeg`.
+
 ## Build
 
 ```bash
