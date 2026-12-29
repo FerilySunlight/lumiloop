@@ -8,7 +8,7 @@
 
 ## Установка
 
-1. Скачай `Lumiloop.zip` из [последнего релиза](https://github.com/GrazySmash/lumiloop/releases/latest) и распакуй.
+1. Скачай `Lumiloop.zip` из [последнего релиза](https://github.com/FerilySunlight/lumiloop/releases/latest) и распакуй.
 2. Перенеси `Lumiloop.app` в «Программы» и открой.
 3. Приложение не заверено в Apple, поэтому первый запуск macOS заблокирует. Открой **Системные настройки → Конфиденциальность и безопасность**, прокрути вниз и нажми **«Всё равно открыть»**.
 
